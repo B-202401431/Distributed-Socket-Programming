@@ -4,6 +4,31 @@
 
 An application-layer file distribution system written in C11 using POSIX TCP sockets and threads. It transfers categorized collections of binary files ("topics") over TCP, with an in-memory session checkpoint mechanism designed to survive mid-stream network disconnections without re-transmitting already-delivered data.
 
+
+![Build and integration tests](https://github.com/B-202401431/Distributed-Socket-Programming/actions/workflows/ci.yml/badge.svg)
+
+## Quick start (Linux / WSL2)
+
+Requires GCC, Make and Python 3.10+. From the repository root:
+
+```bash
+make -j2
+make demo
+make test
+```
+
+The demo runs a local four-lane transfer using synthetic files. Tests exercise all four modes without injected faults, then both resume modes with probabilistic fault injection, and compare SHA-256 checksums. Fault injection is random; individual runs may not encounter a disconnect.
+
+## Benchmark highlights
+
+The following are original coursework benchmark plots, not results of the new CI smoke test.
+
+![Throughput comparison](docs/diagrams/Part2_comparison_throughput.png)
+
+![Redundant payload comparison](docs/diagrams/Part2_comparison_overhead.png)
+
+See the experimental evaluation below for methodology and limitations.
+
 ---
 
 ## Table of Contents
